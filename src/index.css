@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn CSS variable theme — light mode */
+    --background: 220 33% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 188 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 340 83% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 188 100% 40%;
+    --radius: 0.75rem;
+    --sidebar: 220 33% 97%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 188 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 93%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 188 100% 40%;
+
+    /* legacy custom properties used by some components */
+    --bg-primary: hsl(220 33% 98%);
+    --bg-secondary: hsl(0 0% 100%);
+    --bg-tertiary: hsl(220 14% 94%);
+    --text-primary: hsl(222 47% 11%);
+    --text-secondary: hsl(215 19% 35%);
+    --text-muted: hsl(215 16% 47%);
+    --border-old: hsl(214 32% 91%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(226, 232, 240, 0.8);
+  }
+
+  .dark {
+    /* shadcn CSS variable theme — dark mode */
+    --background: 222 47% 5%;
+    --foreground: 210 40% 92%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 92%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 92%;
+    --primary: 188 100% 50%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 40% 92%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 217 33% 14%;
+    --accent-foreground: 210 40% 92%;
+    --destructive: 340 83% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 188 100% 50%;
+    --sidebar: 222 47% 6%;
+    --sidebar-foreground: 210 40% 92%;
+    --sidebar-primary: 188 100% 50%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 217 33% 13%;
+    --sidebar-ring: 188 100% 50%;
+
+    /* legacy custom properties */
+    --bg-primary: hsl(222 47% 5%);
+    --bg-secondary: hsl(222 47% 8%);
+    --bg-tertiary: hsl(217 33% 12%);
+    --text-primary: hsl(210 40% 92%);
+    --text-secondary: hsl(215 20% 65%);
+    --text-muted: hsl(215 20% 45%);
+    --border-old: hsl(217 33% 15%);
+    --card-bg: rgba(15, 23, 41, 0.85);
+    --card-border: rgba(0, 240, 255, 0.08);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Dark grid background */
+  .dark-grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Legacy glass card — kept for backward compat in unrewritten pages */
+  .glass-card {
+    @apply rounded-2xl border backdrop-blur-xl transition-all duration-300;
+    background: var(--card-bg);
+    border-color: var(--card-border);
+  }
+
+  /* Neon gradient text */
+  .neon-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00d4e6, #b44aff);
+  }
+  .dark .neon-text {
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.4));
+  }
+
+  /* Legacy button */
+  .neon-btn {
+    @apply relative px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 overflow-hidden text-white;
+    background: linear-gradient(135deg, #00d4e6, #b44aff);
+  }
+  .neon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.3), 0 0 50px rgba(180, 74, 255, 0.15);
+  }
+
+  /* Legacy inputs */
+  .neon-input {
+    @apply w-full px-4 py-2.5 rounded-xl outline-none text-sm transition-all duration-300;
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  .neon-input::placeholder { color: hsl(var(--muted-foreground)); }
+  .neon-input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+  }
+
+  .neon-select {
+    @apply px-4 py-2.5 rounded-xl outline-none text-sm transition-all duration-300 appearance-none cursor-pointer;
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+  .neon-select:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.5); }
